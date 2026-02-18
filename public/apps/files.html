@@ -1,0 +1,38 @@
+<div id="files" style="padding:10px;color:white;font-family:sans-serif"></div>
+
+<script>
+let currentDir = "";
+
+async function loadFiles(dir="") {
+  const res = await fetch("/api/files?dir=" + encodeURIComponent(dir));
+  const files = await res.json();
+
+  const container = document.getElementById("files");
+  container.innerHTML = "";
+
+  if (dir) {
+    const back = document.createElement("div");
+    back.innerHTML = "⬅ Volver";
+    back.style.cursor = "pointer";
+    back.onclick = () => {
+      const parent = dir.substring(0, dir.lastIndexOf("/"));
+      loadFiles(parent);
+    };
+    container.appendChild(back);
+  }
+
+  files.forEach(f => {
+    const el = document.createElement("div");
+    el.style.cursor = "pointer";
+    el.innerHTML = (f.type==="dir"?"📁 ":"📄 ") + f.name;
+
+    if (f.type === "dir") {
+      el.onclick = () => loadFiles(dir + "/" + f.name);
+    }
+
+    container.appendChild(el);
+  });
+}
+
+loadFiles();
+</script>

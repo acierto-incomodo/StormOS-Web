@@ -1,0 +1,19 @@
+public/
+│
+├── index.html
+├── style.css
+├── desktop.js
+├── windows.js
+├── apps.js
+│
+├── assets/
+│   ├── wallpaper.jpg
+│   └── icons/
+│       ├── terminal.png
+│       ├── files.png
+│       ├── settings.png
+│
+└── apps/
+    ├── terminal.html
+    ├── files.html
+    └── settings.html

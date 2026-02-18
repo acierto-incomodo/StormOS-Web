@@ -1,0 +1,50 @@
+<div class="terminal">
+  <div id="term-output"></div>
+  <input id="term-input" placeholder="Escribe un comando..." autofocus>
+</div>
+
+<style>
+.terminal {
+  padding:10px;
+  color:lime;
+  font-family:monospace;
+}
+
+#term-input {
+  width:100%;
+  background:black;
+  color:lime;
+  border:none;
+  outline:none;
+}
+</style>
+
+<script>
+const input = document.getElementById("term-input");
+const output = document.getElementById("term-output");
+
+input.addEventListener("keydown", async e => {
+  if (e.key === "Enter") {
+    const cmd = input.value.trim();
+    if (!cmd) return;
+
+    output.innerHTML += "&gt; " + cmd + "<br>";
+
+    try {
+      const res = await fetch("/api/terminal", {
+        method: "POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({ command: cmd })
+      });
+
+      const text = await res.text();
+      output.innerHTML += text.replace(/\n/g,"<br>") + "<br>";
+    } catch {
+      output.innerHTML += "Error ejecutando comando<br>";
+    }
+
+    input.value = "";
+    output.scrollTop = output.scrollHeight;
+  }
+});
+</script>
