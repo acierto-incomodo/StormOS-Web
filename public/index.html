@@ -1,33 +1,28 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>StormOS</title>
+<title>StormOS Web</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<div id="desktop"></div>
+<div id="wallpaper"></div>
 
-<!-- Dock -->
 <div id="dock">
   <button onclick="toggleMenu()">☰</button>
-
   <div id="taskbar"></div>
-
   <span id="clock"></span>
 </div>
 
-
-<!-- menú -->
 <div id="menu" class="hidden">
-  <div onclick="openApp('terminal')">Terminal</div>
-  <div onclick="openApp('files')">Archivos</div>
-  <div onclick="openApp('settings')">Configuración</div>
+  <button onclick="openApp('terminal')">Terminal</button>
+  <button onclick="openApp('files')">Files</button>
+  <button onclick="openApp('settings')">Ajustes</button>
 </div>
 
-<script src="desktop.js"></script>
 <script src="windows.js"></script>
+<script src="desktop.js"></script>
 <script src="apps.js"></script>
 </body>
 </html>

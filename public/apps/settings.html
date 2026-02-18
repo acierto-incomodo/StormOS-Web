@@ -1,33 +1,3 @@
-<h3>Configuración</h3>
-
-<div id="sysinfo"></div>
-
-<hr>
-
-<button onclick="updateSystem()">🔄 Buscar actualizaciones</button>
-
-<div id="updateResult"></div>
-
-<script>
-async function loadInfo() {
-  const res = await fetch("/api/system");
-  const data = await res.json();
-
-  document.getElementById("sysinfo").innerHTML = `
-    <b>Host:</b> ${data.hostname}<br>
-    <b>Plataforma:</b> ${data.platform}<br>
-    <b>Uptime:</b> ${Math.floor(data.uptime/60)} minutos
-  `;
-}
-
-async function updateSystem() {
-  document.getElementById("updateResult").innerText = "Actualizando...";
-
-  const res = await fetch("/api/update", { method:"POST" });
-  const text = await res.text();
-
-  document.getElementById("updateResult").innerText = text;
-}
-
-loadInfo();
-</script>
+<div id="settings">
+  <button onclick="alert('Actualización simulada')">Buscar actualizaciones</button>
+</div>

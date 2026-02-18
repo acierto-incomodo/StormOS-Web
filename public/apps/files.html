@@ -1,38 +1,32 @@
-<div id="files" style="padding:10px;color:white;font-family:sans-serif"></div>
-
+<div id="path"></div>
+<div id="files"></div>
 <script>
-let currentDir = "";
+let currentDir="";
+async function loadFiles(dir=""){
+  const res = await window.electronAPI.readDir(dir);
+  if(res.error){document.getElementById("files").innerText=res.error; return;}
 
-async function loadFiles(dir="") {
-  const res = await fetch("/api/files?dir=" + encodeURIComponent(dir));
-  const files = await res.json();
+  currentDir=dir||process.env.HOME;
+  document.getElementById("path").innerHTML="<b>Ruta:</b> "+(dir||"HOME");
 
   const container = document.getElementById("files");
-  container.innerHTML = "";
+  container.innerHTML="";
 
-  if (dir) {
-    const back = document.createElement("div");
-    back.innerHTML = "⬅ Volver";
-    back.style.cursor = "pointer";
-    back.onclick = () => {
-      const parent = dir.substring(0, dir.lastIndexOf("/"));
-      loadFiles(parent);
-    };
-    container.appendChild(back);
+  if(dir){
+    const up = document.createElement("div");
+    up.innerText="⬆ Subir";
+    up.style.cursor="pointer";
+    up.onclick = ()=>loadFiles(currentDir.substring(0,currentDir.lastIndexOf("/")));
+    container.appendChild(up);
   }
 
-  files.forEach(f => {
+  res.forEach(f=>{
     const el = document.createElement("div");
-    el.style.cursor = "pointer";
-    el.innerHTML = (f.type==="dir"?"📁 ":"📄 ") + f.name;
-
-    if (f.type === "dir") {
-      el.onclick = () => loadFiles(dir + "/" + f.name);
-    }
-
+    el.style.cursor="pointer";
+    el.innerText = (f.type==="dir"?"📁 ":"📄 ")+f.name;
+    if(f.type==="dir") el.onclick=()=>loadFiles((dir?dir:"")+"/"+f.name);
     container.appendChild(el);
   });
 }
-
 loadFiles();
 </script>

@@ -1,19 +1,17 @@
-public/
-│
-├── index.html
-├── style.css
-├── desktop.js
-├── windows.js
-├── apps.js
-│
+StormOS-Web/
+├── package.json
+├── main.js
+├── preload.js
 ├── assets/
-│   ├── wallpaper.jpg
-│   └── icons/
-│       ├── terminal.png
-│       ├── files.png
-│       ├── settings.png
-│
-└── apps/
-    ├── terminal.html
-    ├── files.html
-    └── settings.html
+│   └── wallpapers/
+│       └── fondo.jpg
+└── public/
+    ├── index.html
+    ├── style.css
+    ├── desktop.js
+    ├── windows.js
+    ├── apps.js
+    └── apps/
+        ├── terminal.html
+        ├── files.html
+        └── settings.html
